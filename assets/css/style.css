@@ -736,4 +736,7 @@ main{overflow-x:clip}
 @media (max-width:560px){.cookie-ico{display:none}.cookie-texte ul{justify-content:center}.cookie-bouton{width:42px;height:42px;left:10px;bottom:10px}}
 .cookie{background:rgba(255,255,255,.96)}
 
+/* huit entrées rapides : quatre colonnes sur grand écran */
+@media (min-width:1000px){.besoins-acc{grid-template-columns:repeat(4,1fr)}.besoin{padding:14px 16px;gap:12px;font-size:.94rem}}
+
 .brouillon{position:fixed;right:12px;bottom:12px;z-index:90;padding:7px 14px;border-radius:999px;font:800 .72rem var(--serif);letter-spacing:.06em;color:#fff;background:rgba(1,31,92,.88);box-shadow:0 10px 22px -12px rgba(1,31,92,.8);pointer-events:none}
