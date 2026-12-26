@@ -719,4 +719,21 @@ main{overflow-x:clip}
   .nav li:not(.nav-tel) a[aria-current="page"]:not(.btn) .m-ico svg{stroke:var(--teal)}
 }
 
-.brouillon{position:fixed;left:12px;bottom:12px;z-index:90;padding:7px 14px;border-radius:999px;font:800 .72rem var(--serif);letter-spacing:.06em;color:#fff;background:rgba(1,31,92,.88);box-shadow:0 10px 22px -12px rgba(1,31,92,.8);pointer-events:none}
+/* ========== cookies : bouton permanent et détail (26/12) ========== */
+.cookie{width:min(720px,calc(100% - 28px))}
+.cookie svg,.cookie-bouton svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cookie-ico{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:16px;color:#fff;background:linear-gradient(135deg,#FD6302,#E61E7D)}
+.cookie-ico svg{width:26px;height:26px}
+.cookie-texte{flex:1}
+.cookie-texte ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.cookie-texte li{padding:4px 10px;border-radius:999px;font-size:.76rem;background:rgba(1,31,92,.07);color:var(--gris)}
+.cookie-texte li.oui{background:#E8EEFC;color:var(--teal-fonce)}
+.cookie-bouton{position:fixed;left:14px;bottom:14px;z-index:70;width:46px;height:46px;display:grid;place-items:center;padding:0;border-radius:50%;cursor:pointer;color:var(--teal-fonce);
+  background:var(--verre-fort);-webkit-backdrop-filter:var(--flou);backdrop-filter:var(--flou);border:1px solid var(--verre-bord);box-shadow:0 14px 28px -12px rgba(1,31,92,.55),inset 0 1px 0 #fff;transition:transform .45s var(--ressort),color .25s}
+.cookie-bouton svg{width:24px;height:24px}
+.cookie-bouton:hover{transform:scale(1.12) rotate(-12deg);color:#D35000}
+.cookie:not([hidden])~.cookie-bouton{opacity:0;pointer-events:none}
+@media (max-width:560px){.cookie-ico{display:none}.cookie-texte ul{justify-content:center}.cookie-bouton{width:42px;height:42px;left:10px;bottom:10px}}
+.cookie{background:rgba(255,255,255,.96)}
+
+.brouillon{position:fixed;right:12px;bottom:12px;z-index:90;padding:7px 14px;border-radius:999px;font:800 .72rem var(--serif);letter-spacing:.06em;color:#fff;background:rgba(1,31,92,.88);box-shadow:0 10px 22px -12px rgba(1,31,92,.8);pointer-events:none}

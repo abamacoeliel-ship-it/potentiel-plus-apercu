@@ -185,3 +185,21 @@ document.addEventListener("DOMContentLoaded", function () {
   var jour = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   document.querySelectorAll('input[type="date"]').forEach(function (c) { c.min = jour; });
 });
+
+/* bouton cookie : rouvre l'information à tout moment */
+document.addEventListener("DOMContentLoaded", function () {
+  var bandeau = document.getElementById("cookie");
+  var ouvrir = document.getElementById("cookie-ouvrir");
+  var ok = document.getElementById("cookie-ok");
+  if (!bandeau || !ouvrir || !ok) return;
+  ouvrir.addEventListener("click", function () {
+    bandeau.classList.remove("part");
+    bandeau.hidden = false;
+    ok.focus();
+  });
+  ok.addEventListener("click", function () {
+    try { localStorage.setItem("potentiel-cookies-lu", "1"); } catch (e) {}
+    bandeau.classList.add("part");
+    setTimeout(function () { bandeau.hidden = true; }, 450);
+  });
+});
